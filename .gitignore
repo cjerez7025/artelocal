@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+.claude
+# Material del curso y entregas comprimidas (no van al repositorio)
+*.pdf
+*.zip

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ArteLocal - Navegación entre vistas</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 24px; color: #222; background: #fff; }
+  h1 { margin: 0 0 4px; }
+  .sub { color: #555; margin-bottom: 16px; }
+  svg { width: 100%; max-width: 920px; height: auto; display: block; }
+  .notes { max-width: 920px; font-size: 14px; line-height: 1.5; }
+  .notes li { margin-bottom: 4px; }
+  table { border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; }
+  th { background: #eee; }
+  .pub { color: #2e7d32; font-weight: bold; } .priv { color: #c62828; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>ArteLocal &mdash; Navegaci&oacute;n entre vistas</h1>
+<div class="sub">Vistas p&uacute;blicas y privadas &middot; Hito 1: Dise&ntilde;o y prototipo</div>
+
+<svg viewBox="0 0 900 570" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+  </defs>
+
+  <!-- grupos -->
+  <rect x="20" y="40" width="540" height="500" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="36" y="66" font-size="16" font-weight="bold" fill="#2e7d32">VISTAS P&Uacute;BLICAS (acceso libre)</text>
+  <rect x="610" y="40" width="270" height="500" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <text x="626" y="66" font-size="16" font-weight="bold" fill="#c62828">VISTAS PRIVADAS (con sesi&oacute;n)</text>
+
+  <!-- nodos p&uacute;blicos -->
+  <g font-size="14" text-anchor="middle" fill="#222">
+    <rect x="210" y="90" width="140" height="50" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/><text x="280" y="120">P&aacute;gina principal</text><text x="280" y="134" font-size="10" fill="#666">/</text>
+    <rect x="40"  y="230" width="140" height="50" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/><text x="110" y="260">Registro</text><text x="110" y="274" font-size="10" fill="#666">/registro</text>
+    <rect x="210" y="230" width="140" height="50" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/><text x="280" y="260">Galer&iacute;a</text><text x="280" y="274" font-size="10" fill="#666">/publicaciones</text>
+    <rect x="400" y="230" width="140" height="50" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/><text x="470" y="260">Inicio de sesi&oacute;n</text><text x="470" y="274" font-size="10" fill="#666">/login</text>
+    <rect x="210" y="400" width="140" height="50" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="2"/><text x="280" y="425">Detalle publicaci&oacute;n</text><text x="280" y="440" font-size="10" fill="#666">/publicaciones/:id</text>
+  </g>
+
+  <!-- nodos privados -->
+  <g font-size="14" text-anchor="middle" fill="#222">
+    <rect x="650" y="110" width="190" height="50" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/><text x="745" y="140">Editar publicaci&oacute;n</text><text x="745" y="154" font-size="10" fill="#666">/publicaciones/:id/editar</text>
+    <rect x="650" y="230" width="190" height="50" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/><text x="745" y="260">Mi perfil</text><text x="745" y="274" font-size="10" fill="#666">/perfil</text>
+    <rect x="650" y="370" width="190" height="50" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/><text x="745" y="395">Crear publicaci&oacute;n</text><text x="745" y="410" font-size="10" fill="#666">/publicaciones/nueva</text>
+  </g>
+
+  <!-- flechas p&uacute;blicas -->
+  <g stroke="#333" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M250,140 L130,230"/>
+    <path d="M280,140 L280,230"/>
+    <path d="M310,140 L440,230"/>
+    <path d="M280,280 L280,400"/>
+  </g>
+  <!-- Registro -> Login -->
+  <path d="M110,280 L110,340 L440,340 L440,282" stroke="#333" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="150" y="332" font-size="11" fill="#333">al registrarse</text>
+  <!-- Detalle -> Login (favorito sin sesi&oacute;n) -->
+  <path d="M350,425 L500,425 L500,282" stroke="#333" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#a)"/>
+  <text x="360" y="418" font-size="11" fill="#333">favorito sin sesi&oacute;n</text>
+
+  <!-- p&uacute;blico -> privado -->
+  <path d="M540,255 L650,255" stroke="#c62828" stroke-width="2" fill="none" marker-end="url(#r)"/>
+  <text x="552" y="246" font-size="11" fill="#c62828">login OK</text>
+
+  <!-- privadas -->
+  <g stroke="#c62828" stroke-width="2" fill="none" marker-end="url(#r)">
+    <path d="M745,230 L745,162"/>
+    <path d="M745,280 L745,370"/>
+  </g>
+  <text x="752" y="200" font-size="11" fill="#c62828">editar</text>
+  <text x="752" y="330" font-size="11" fill="#c62828">publicar</text>
+
+  <!-- salir -->
+  <text x="630" y="470" font-size="12" fill="#c62828">&bull; Salir &rarr; vuelve a P&aacute;gina principal</text>
+  <text x="630" y="490" font-size="12" fill="#c62828">&bull; Sin sesi&oacute;n &rarr; redirige a /login</text>
+  <text x="630" y="510" font-size="12" fill="#c62828">&bull; Despu&eacute;s de publicar &rarr; /perfil</text>
+</svg>
+
+<div class="notes">
+  <h3>Resumen de rutas</h3>
+  <table>
+    <tr><th>Vista</th><th>Ruta</th><th>Tipo</th></tr>
+    <tr><td>P&aacute;gina principal</td><td>/</td><td class="pub">P&uacute;blica</td></tr>
+    <tr><td>Registro de usuarios</td><td>/registro</td><td class="pub">P&uacute;blica</td></tr>
+    <tr><td>Inicio de sesi&oacute;n</td><td>/login</td><td class="pub">P&uacute;blica</td></tr>
+    <tr><td>Galer&iacute;a de publicaciones</td><td>/publicaciones</td><td class="pub">P&uacute;blica</td></tr>
+    <tr><td>Detalle de una publicaci&oacute;n</td><td>/publicaciones/:id</td><td class="pub">P&uacute;blica</td></tr>
+    <tr><td>Mi perfil</td><td>/perfil</td><td class="priv">Privada</td></tr>
+    <tr><td>Crear publicaci&oacute;n</td><td>/publicaciones/nueva</td><td class="priv">Privada</td></tr>
+    <tr><td>Editar publicaci&oacute;n</td><td>/publicaciones/:id/editar</td><td class="priv">Privada</td></tr>
+  </table>
+  <h3>Manejo de sesi&oacute;n en el frontend</h3>
+  <ul>
+    <li>Al iniciar sesi&oacute;n, el frontend guarda en un estado global (Context API) y en <code>localStorage</code> una variable <code>sesion = { usuario: { id, nombre, email }, token }</code>.</li>
+    <li>Un componente <code>RutaPrivada</code> revisa esa variable: si no existe, redirige a <code>/login</code>.</li>
+    <li>El navbar cambia seg&uacute;n la sesi&oacute;n: sin sesi&oacute;n muestra &laquo;Iniciar sesi&oacute;n / Registrarse&raquo;; con sesi&oacute;n muestra &laquo;Publicar / Mi perfil / Salir&raquo;.</li>
+    <li>Al cerrar sesi&oacute;n se borra la variable y se vuelve a la p&aacute;gina principal.</li>
+  </ul>
+</div>
+</body>
+</html>

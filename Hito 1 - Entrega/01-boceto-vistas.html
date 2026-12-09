@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ArteLocal - Boceto de vistas</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f2f2; color: #222; margin: 0; padding: 24px; }
+  h1 { margin: 0 0 4px; }
+  .sub { color: #555; margin-bottom: 24px; }
+  .legend { font-size: 13px; margin-bottom: 24px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; color: #fff; }
+  .pub { background: #2e7d32; } .priv { background: #c62828; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .screen-wrap { break-inside: avoid; page-break-inside: avoid; }
+  .screen-title { font-weight: bold; margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
+  .screen { background: #fff; border: 2px solid #444; border-radius: 6px; overflow: hidden; min-height: 430px; display: flex; flex-direction: column; }
+  .nav { background: #8d6e63; color: #fff; display: flex; align-items: center; gap: 14px; padding: 10px 14px; font-size: 13px; }
+  .nav .logo { font-weight: bold; font-size: 16px; margin-right: auto; }
+  .nav span.btn { background: rgba(255,255,255,.25); padding: 3px 8px; border-radius: 4px; }
+  .body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .footer { background: #d7ccc8; text-align: center; font-size: 12px; padding: 8px; }
+  .img { background: #cfcfcf; border: 1px dashed #777; display: flex; align-items: center; justify-content: center; color: #555; font-size: 12px; }
+  .hero { height: 130px; font-size: 14px; }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+  .card { border: 1px solid #999; border-radius: 4px; padding: 6px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+  .card .img { height: 70px; }
+  .line { height: 8px; background: #bbb; border-radius: 4px; }
+  .line.s { width: 60%; } .line.m { width: 80%; }
+  .input { border: 1px solid #777; border-radius: 4px; padding: 7px 8px; font-size: 12px; color: #777; background: #fafafa; }
+  label { font-size: 12px; font-weight: bold; display: block; margin-bottom: 3px; }
+  .button { background: #8d6e63; color: #fff; text-align: center; padding: 8px; border-radius: 4px; font-size: 13px; font-weight: bold; }
+  .button.sec { background: #fff; color: #8d6e63; border: 1px solid #8d6e63; }
+  .center { max-width: 300px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+  h3 { margin: 0; font-size: 15px; }
+  .small { font-size: 11px; color: #666; }
+  .filters { display: flex; gap: 8px; }
+  .filters .input { flex: 1; }
+  .pager { text-align: center; font-size: 12px; color: #555; }
+  .note { font-size: 11px; color: #a1887f; font-style: italic; }
+  @media print { body { background: #fff; } }
+</style>
+</head>
+<body>
+<h1>ArteLocal &mdash; Boceto de vistas</h1>
+<div class="sub">Marketplace de productos artesanales y emprendedores locales &middot; Hito 1: Dise&ntilde;o y prototipo</div>
+<div class="legend">
+  <span class="tag pub">P&Uacute;BLICA</span> accesible sin iniciar sesi&oacute;n &nbsp;&nbsp;
+  <span class="tag priv">PRIVADA</span> requiere sesi&oacute;n iniciada (token JWT guardado en el frontend)
+</div>
+
+<div class="grid">
+
+<!-- 1. HOME -->
+<div class="screen-wrap">
+  <div class="screen-title">1. P&aacute;gina principal <span class="tag pub">P&Uacute;BLICA</span></div>
+  <div class="screen">
+    <div class="nav"><span class="logo">ArteLocal</span><span>Inicio</span><span>Galer&iacute;a</span><span class="btn">Iniciar sesi&oacute;n</span><span class="btn">Registrarse</span></div>
+    <div class="body">
+      <div class="img hero">Banner: &laquo;Compra directo a quienes lo hacen&raquo;</div>
+      <div class="row"><div class="button">Ver galer&iacute;a</div><div class="button sec">Quiero vender</div></div>
+      <h3>Categor&iacute;as</h3>
+      <div class="row"><div class="img" style="height:40px">Cer&aacute;mica</div><div class="img" style="height:40px">Textil</div><div class="img" style="height:40px">Joyer&iacute;a</div><div class="img" style="height:40px">Madera</div></div>
+      <h3>Publicaciones recientes</h3>
+      <div class="row">
+        <div class="card"><div class="img">foto</div><div class="line m"></div><div class="line s"></div></div>
+        <div class="card"><div class="img">foto</div><div class="line m"></div><div class="line s"></div></div>
+        <div class="card"><div class="img">foto</div><div class="line m"></div><div class="line s"></div></div>
+      </div>
+    </div>
+    <div class="footer">&copy; ArteLocal &middot; Contacto &middot; T&eacute;rminos</div>
+  </div>
+</div>
+
+<!-- 2. REGISTRO -->
+<div class="screen-wrap">
+  <div class="screen-title">2. Registro de usuarios <span class="tag pub">P&Uacute;BLICA</span></div>
+  <div class="screen">
+    <div class="nav"><span class="logo">ArteLocal</span><span>Inicio</span><span>Galer&iacute;a</span><span class="btn">Iniciar sesi&oacute;n</span><span class="btn">Registrarse</span></div>
+    <div class="body">
+      <div class="center">
+        <h3>Crea tu cuenta</h3>
+        <div><label>Nombre completo</label><div class="input">Mar&iacute;a P&eacute;rez</div></div>
+        <div><label>Correo electr&oacute;nico</label><div class="input">correo@ejemplo.cl</div></div>
+        <div><label>Ciudad</label><div class="input">Valpara&iacute;so</div></div>
+        <div><label>Tel&eacute;fono (opcional)</label><div class="input">+56 9 1234 5678</div></div>
+        <div><label>Contrase&ntilde;a</label><div class="input">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div></div>
+        <div><label>Confirmar contrase&ntilde;a</label><div class="input">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div></div>
+        <div class="button">Registrarme</div>
+        <div class="small" style="text-align:center">&iquest;Ya tienes cuenta? Inicia sesi&oacute;n</div>
+      </div>
+    </div>
+    <div class="footer">&copy; ArteLocal</div>
+  </div>
+</div>
+
+<!-- 3. LOGIN -->
+<div class="screen-wrap">
+  <div class="screen-title">3. Inicio de sesi&oacute;n <span class="tag pub">P&Uacute;BLICA</span></div>
+  <div class="screen">
+    <div class="nav"><span class="logo">ArteLocal</span><span>Inicio</span><span>Galer&iacute;a</span><span class="btn">Iniciar sesi&oacute;n</span><span class="btn">Registrarse</span></div>
+    <div class="body" style="justify-content:center">
+      <div class="center">
+        <h3>Inicia sesi&oacute;n</h3>
+        <div><label>Correo electr&oacute;nico</label><div class="input">correo@ejemplo.cl</div></div>
+        <div><label>Contrase&ntilde;a</label><div class="input">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div></div>
+        <div class="button">Ingresar</div>
+        <div class="note">Al ingresar correctamente se guarda el usuario y el token en el estado global y se redirige a &laquo;Mi perfil&raquo;.</div>
+        <div class="small" style="text-align:center">&iquest;No tienes cuenta? Reg&iacute;strate</div>
+      </div>
+    </div>
+    <div class="footer">&copy; ArteLocal</div>
+  </div>
+</div>
+
+<!-- 4. PERFIL -->
+<div class="screen-wrap">
+  <div class="screen-title">4. Mi perfil <span class="tag priv">PRIVADA</span></div>
+  <div class="screen">
+    <div class="nav"><span class="logo">ArteLocal</span><span>Inicio</span><span>Galer&iacute;a</span><span>Publicar</span><span class="btn">Mi perfil</span><span class="btn">Salir</span></div>
+    <div class="body">
+      <div class="row" style="align-items:flex-start">
+        <div style="flex:0 0 90px"><div class="img" style="height:90px;border-radius:50%">avatar</div></div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+          <h3>Mar&iacute;a P&eacute;rez</h3>
+          <div class="small">correo@ejemplo.cl &middot; Valpara&iacute;so &middot; +56 9 1234 5678</div>
+          <div class="button sec" style="width:130px">Editar perfil</div>
+        </div>
+      </div>
+      <h3>Mis publicaciones</h3>
+      <div class="row">
+        <div class="card"><div class="img">foto</div><div class="line m"></div><div class="small">Editar &middot; Eliminar</div></div>
+        <div class="card"><div class="img">foto</div><div class="line m"></div><div class="small">Editar &middot; Eliminar</div></div>
+        <div class="card"><div class="img">foto</div><div class="line m"></div><div class="small">Editar &middot; Eliminar</div></div>
+      </div>
+      <h3>Mis favoritos</h3>
+      <div class="row">
+        <div class="card"><div class="img">foto</div><div class="line m"></div></div>
+        <div class="card"><div class="img">foto</div><div class="line m"></div></div>
+        <div class="card"><div class="img">foto</div><div class="line m"></div></div>
+      </div>
+    </div>
+    <div class="footer">&copy; ArteLocal</div>
+  </div>
+</div>
+
+<!-- 5. CREAR PUBLICACION -->
+<div class="screen-wrap">
+  <div class="screen-title">5. Formulario para crear una publicaci&oacute;n <span class="tag priv">PRIVADA</span></div>
+  <div class="screen">
+    <div class="nav"><span class="logo">ArteLocal</span><span>Inicio</span><span>Galer&iacute;a</span><span class="btn">Publicar</span><span>Mi perfil</span><span class="btn">Salir</span></div>
+    <div class="body">
+      <h3>Nueva publicaci&oacute;n</h3>
+      <div class="row">
+        <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+          <div><label>T&iacute;tulo</label><div class="input">Taza de cer&aacute;mica esmaltada</div></div>
+          <div><label>Categor&iacute;a</label><div class="input">Cer&aacute;mica &#9662;</div></div>
+          <div class="row"><div><label>Precio (CLP)</label><div class="input">12000</div></div><div><label>Stock</label><div class="input">5</div></div></div>
+        </div>
+        <div style="flex:1"><label>Imagen</label><div class="img" style="height:120px">Subir imagen (URL)</div></div>
+      </div>
+      <div><label>Descripci&oacute;n</label><div class="input" style="height:70px">Hecha a mano, apta para lavavajillas...</div></div>
+      <div class="row"><div class="button sec">Cancelar</div><div class="button">Publicar</div></div>
+    </div>
+    <div class="footer">&copy; ArteLocal</div>
+  </div>
+</div>
+
+<!-- 6. GALERIA -->
+<div class="screen-wrap">
+  <div class="screen-title">6. Galer&iacute;a de publicaciones <span class="tag pub">P&Uacute;BLICA</span></div>
+  <div class="screen">
+    <div class="nav"><span class="logo">ArteLocal</span><span class="btn">Galer&iacute;a</span><span>Inicio</span><span class="btn">Iniciar sesi&oacute;n</span><span class="btn">Registrarse</span></div>
+    <div class="body">
+      <h3>Galer&iacute;a</h3>
+      <div class="filters"><div class="input">Buscar producto...</div><div class="input">Categor&iacute;a &#9662;</div><div class="input">Ordenar &#9662;</div></div>
+      <div class="row">
+        <div class="card"><div class="img">foto</div><div class="line m"></div><div class="small">$12.000 &#9825;</div></div>
+        <div class="card"><div class="img">foto</div><div class="line m"></div><div class="small">$8.500 &#9825;</div></div>
+        <div class="card"><div class="img">foto</div><div class="line m"></div><div class="small">$25.000 &#9825;</div></div>
+      </div>
+      <div class="row">
+        <div class="card"><div class="img">foto</div><div class="line m"></div><div class="small">$6.000 &#9825;</div></div>
+        <div class="card"><div class="img">foto</div><div class="line m"></div><div class="small">$18.000 &#9825;</div></div>
+        <div class="card"><div class="img">foto</div><div class="line m"></div><div class="small">$9.900 &#9825;</div></div>
+      </div>
+      <div class="pager">&laquo; 1 2 3 &raquo;</div>
+      <div class="note">&#9825; (favorito) solo funciona con sesi&oacute;n iniciada; si no, redirige al login.</div>
+    </div>
+    <div class="footer">&copy; ArteLocal</div>
+  </div>
+</div>
+
+<!-- 7. DETALLE -->
+<div class="screen-wrap">
+  <div class="screen-title">7. Vista de detalle de una publicaci&oacute;n <span class="tag pub">P&Uacute;BLICA</span></div>
+  <div class="screen">
+    <div class="nav"><span class="logo">ArteLocal</span><span>Inicio</span><span>Galer&iacute;a</span><span class="btn">Iniciar sesi&oacute;n</span><span class="btn">Registrarse</span></div>
+    <div class="body">
+      <div class="small">Galer&iacute;a &rsaquo; Cer&aacute;mica &rsaquo; Taza de cer&aacute;mica esmaltada</div>
+      <div class="row">
+        <div class="img" style="height:190px">Imagen principal</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3>Taza de cer&aacute;mica esmaltada</h3>
+          <div style="font-size:18px;font-weight:bold">$12.000</div>
+          <div class="small">Categor&iacute;a: Cer&aacute;mica &middot; Stock: 5</div>
+          <div class="line"></div><div class="line m"></div><div class="line s"></div>
+          <div class="button">&#9825; Agregar a favoritos</div>
+        </div>
+      </div>
+      <div class="card" style="flex-direction:row;align-items:center;gap:10px">
+        <div class="img" style="width:44px;height:44px;border-radius:50%">avatar</div>
+        <div><b>Vendedor: Mar&iacute;a P&eacute;rez</b><div class="small">Valpara&iacute;so &middot; +56 9 1234 5678</div></div>
+      </div>
+    </div>
+    <div class="footer">&copy; ArteLocal</div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

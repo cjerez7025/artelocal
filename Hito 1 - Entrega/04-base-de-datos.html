@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ArteLocal - Diseño de base de datos</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 24px; color: #222; background: #fff; }
+  h1 { margin: 0 0 4px; }
+  .sub { color: #555; margin-bottom: 16px; }
+  svg { width: 100%; max-width: 1000px; height: auto; display: block; }
+  .notes { max-width: 1000px; font-size: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<h1>ArteLocal &mdash; Dise&ntilde;o de la base de datos</h1>
+<div class="sub">PostgreSQL &middot; Tablas, atributos y relaciones &middot; Hito 1: Dise&ntilde;o y prototipo</div>
+
+<svg id="er" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif"></svg>
+
+<div class="notes">
+  <h3>Relaciones</h3>
+  <ul>
+    <li><b>usuarios 1 &mdash; N publicaciones:</b> un usuario puede crear muchas publicaciones (<code>publicaciones.usuario_id</code>).</li>
+    <li><b>categorias 1 &mdash; N publicaciones:</b> una categor&iacute;a agrupa muchas publicaciones (<code>publicaciones.categoria_id</code>).</li>
+    <li><b>usuarios 1 &mdash; N favoritos</b> y <b>publicaciones 1 &mdash; N favoritos:</b> la tabla <code>favoritos</code> resuelve la relaci&oacute;n muchos a muchos entre usuarios y publicaciones. La combinaci&oacute;n (usuario_id, publicacion_id) es &uacute;nica.</li>
+  </ul>
+  <p>PK = clave primaria &middot; FK = clave for&aacute;nea &middot; UQ = valor &uacute;nico. El script completo est&aacute; en <code>04-base-de-datos.sql</code>.</p>
+</div>
+
+<script>
+  const tables = [
+    { name: 'usuarios', x: 30, y: 30, w: 270, rows: [
+      ['PK','id','SERIAL'], ['UQ','email','VARCHAR(150)'], ['','nombre','VARCHAR(100)'], ['','password','VARCHAR(255)'],
+      ['','ciudad','VARCHAR(80)'], ['','telefono','VARCHAR(20)'], ['','avatar_url','TEXT'], ['','creado_en','TIMESTAMP']] },
+    { name: 'categorias', x: 700, y: 30, w: 270, rows: [
+      ['PK','id','SERIAL'], ['UQ','nombre','VARCHAR(60)'], ['','descripcion','TEXT']] },
+    { name: 'publicaciones', x: 365, y: 250, w: 270, rows: [
+      ['PK','id','SERIAL'], ['FK','usuario_id','INT'], ['FK','categoria_id','INT'], ['','titulo','VARCHAR(120)'],
+      ['','descripcion','TEXT'], ['','precio','INT'], ['','stock','INT'], ['','imagen_url','TEXT'],
+      ['','estado','VARCHAR(10)'], ['','creado_en','TIMESTAMP']] },
+    { name: 'favoritos', x: 30, y: 340, w: 270, rows: [
+      ['PK','id','SERIAL'], ['FK','usuario_id','INT'], ['FK','publicacion_id','INT'], ['','creado_en','TIMESTAMP']] }
+  ];
+  const H = 30, R = 24, ns = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('er');
+  const el = (tag, attrs, text) => {
+    const e = document.createElementNS(ns, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  };
+  // líneas primero (quedan debajo de las tablas)
+  const line = (d, dash) => svg.appendChild(el('path', { d, fill: 'none', stroke: '#444', 'stroke-width': 2, 'stroke-dasharray': dash || '' }));
+  line('M300,120 L335,120 L335,300 L365,300');                // usuarios -> publicaciones
+  line('M700,80 L668,80 L668,300 L635,300');                  // categorias -> publicaciones
+  line('M165,252 L165,340');                                  // usuarios -> favoritos
+  line('M300,410 L365,410');                                  // favoritos -> publicaciones
+  const lbl = (x, y, t) => svg.appendChild(el('text', { x, y, 'font-size': 14, 'font-weight': 'bold', fill: '#c62828' }, t));
+  lbl(305, 112, '1'); lbl(345, 292, 'N');
+  lbl(676, 72, '1'); lbl(640, 292, 'N');
+  lbl(172, 270, '1'); lbl(172, 334, 'N');
+  lbl(305, 402, 'N'); lbl(348, 402, '1');
+
+  tables.forEach(t => {
+    const h = H + t.rows.length * R;
+    svg.appendChild(el('rect', { x: t.x, y: t.y, width: t.w, height: h, fill: '#fff', stroke: '#444', 'stroke-width': 2, rx: 6 }));
+    svg.appendChild(el('rect', { x: t.x, y: t.y, width: t.w, height: H, fill: '#8d6e63', rx: 6 }));
+    svg.appendChild(el('rect', { x: t.x, y: t.y + H - 6, width: t.w, height: 6, fill: '#8d6e63' }));
+    svg.appendChild(el('text', { x: t.x + 12, y: t.y + 21, fill: '#fff', 'font-size': 15, 'font-weight': 'bold' }, t.name));
+    t.rows.forEach((r, i) => {
+      const y = t.y + H + i * R + 17;
+      if (i > 0) svg.appendChild(el('line', { x1: t.x, x2: t.x + t.w, y1: y - 17, y2: y - 17, stroke: '#ddd' }));
+      svg.appendChild(el('text', { x: t.x + 10, y, 'font-size': 12, 'font-weight': 'bold', fill: r[0] === 'FK' ? '#1565c0' : '#c62828' }, r[0]));
+      svg.appendChild(el('text', { x: t.x + 44, y, 'font-size': 13 }, r[1]));
+      svg.appendChild(el('text', { x: t.x + t.w - 10, y, 'font-size': 12, fill: '#666', 'text-anchor': 'end' }, r[2]));
+    });
+  });
+</script>
+</body>
+</html>

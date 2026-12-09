@@ -1,0 +1,35 @@
+# Blueprint de Render: crea la base de datos PostgreSQL y el servidor de la API.
+# El cliente (React) se despliega aparte en Netlify.
+databases:
+  - name: artelocal-db
+    plan: free
+    databaseName: artelocal
+    user: artelocal
+    # Permite conectarse desde fuera (pgAdmin) para comprobar los datos; sigue exigiendo la clave.
+    ipAllowList:
+      - source: 0.0.0.0/0
+        description: acceso externo con credenciales
+
+services:
+  - type: web
+    name: artelocal-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    # Crea las tablas (si faltan) y carga datos de ejemplo (solo si no hay usuarios) y luego inicia la API
+    startCommand: npm run start:prod
+    healthCheckPath: /api
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: artelocal-db
+          property: connectionString
+      - key: DB_SSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: NODE_VERSION
+        value: 22

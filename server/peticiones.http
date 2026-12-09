@@ -1,0 +1,71 @@
+### Ejemplos de peticiones (extensión REST Client o Thunder Client)
+@base = http://localhost:3000/api
+
+### Registro
+POST {{base}}/registro
+Content-Type: application/json
+
+{ "nombre": "Ana Torres", "email": "ana@ejemplo.cl", "password": "clave1234", "ciudad": "Temuco" }
+
+### Login (copia el token de la respuesta en la variable @token)
+POST {{base}}/login
+Content-Type: application/json
+
+{ "email": "demo@artelocal.cl", "password": "demo1234" }
+
+###
+@token = PEGA_AQUI_EL_TOKEN
+
+### Perfil (privada)
+GET {{base}}/perfil
+Authorization: Bearer {{token}}
+
+### Editar perfil
+PUT {{base}}/perfil
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "ciudad": "Viña del Mar" }
+
+### Categorías
+GET {{base}}/categorias
+
+### Listado con filtros
+GET {{base}}/publicaciones?categoria=1&orden=precio_asc&page=1&limit=6
+
+### Detalle
+GET {{base}}/publicaciones/1
+
+### Mis publicaciones (privada)
+GET {{base}}/mis-publicaciones
+Authorization: Bearer {{token}}
+
+### Crear publicación (privada)
+POST {{base}}/publicaciones
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "titulo": "Jarrón de greda", "descripcion": "Pintado a mano", "precio": 21000, "stock": 2, "categoria_id": 1 }
+
+### Editar publicación (solo el dueño)
+PUT {{base}}/publicaciones/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "precio": 13000 }
+
+### Eliminar publicación (solo el dueño)
+DELETE {{base}}/publicaciones/13
+Authorization: Bearer {{token}}
+
+### Favoritos
+GET {{base}}/favoritos
+Authorization: Bearer {{token}}
+
+###
+POST {{base}}/favoritos/2
+Authorization: Bearer {{token}}
+
+###
+DELETE {{base}}/favoritos/2
+Authorization: Bearer {{token}}
