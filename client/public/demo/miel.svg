@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Frasco de miel">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f2e8"/><stop offset="1" stop-color="#e5d8bb"/></linearGradient>
+    <linearGradient id="miel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b53c"/><stop offset="1" stop-color="#cf8a14"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect y="470" width="800" height="130" fill="#d8c7a3" opacity=".65"/>
+  <ellipse cx="400" cy="506" rx="170" ry="24" fill="#14263f" opacity=".15"/>
+  <rect x="300" y="130" width="200" height="56" rx="14" fill="#c9a46a"/>
+  <rect x="312" y="140" width="176" height="12" rx="6" fill="#fff" opacity=".25"/>
+  <path d="M312 186h176c36 34 52 70 52 130v140c0 30-20 50-50 50H310c-30 0-50-20-50-50V316c0-60 16-96 52-130z" fill="#ffffff" opacity=".55" stroke="#cdbf9f" stroke-width="4"/>
+  <path d="M272 262h256v194c0 24-16 40-42 40H314c-26 0-42-16-42-40z" fill="url(#miel)"/>
+  <rect x="318" y="320" width="164" height="120" rx="14" fill="#fbf8f1"/>
+  <text x="400" y="372" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#14263f">Miel</text>
+  <text x="400" y="406" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#2f5a8f">de campo</text>
+  <path d="M338 420h124" stroke="#c9a46a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M296 220c-8 60-6 140 4 210" stroke="#fff" stroke-opacity=".55" stroke-width="12" stroke-linecap="round" fill="none"/>
+</svg>

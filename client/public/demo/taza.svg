@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Taza de cerámica azul">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f2e8"/><stop offset="1" stop-color="#e6d9bd"/></linearGradient>
+    <linearGradient id="esmalte" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d6ba3"/><stop offset=".55" stop-color="#2f5a8f"/><stop offset="1" stop-color="#1d3a5f"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect y="430" width="800" height="170" fill="#d8c7a3" opacity=".65"/>
+  <ellipse cx="400" cy="470" rx="210" ry="34" fill="#14263f" opacity=".16"/>
+  <ellipse cx="400" cy="452" rx="190" ry="30" fill="#efe6d2"/>
+  <ellipse cx="400" cy="448" rx="150" ry="22" fill="#fbf8f1"/>
+  <path d="M510 250c70-8 110 28 96 78-12 44-62 66-112 56" fill="none" stroke="#2a4f80" stroke-width="30" stroke-linecap="round"/>
+  <path d="M278 232h244c0 120-8 190-50 214-30 14-114 14-144 0-42-24-50-94-50-214z" fill="url(#esmalte)"/>
+  <ellipse cx="400" cy="232" rx="122" ry="30" fill="#1d3a5f"/>
+  <ellipse cx="400" cy="232" rx="108" ry="22" fill="#5a3a26"/>
+  <ellipse cx="380" cy="228" rx="40" ry="7" fill="#7a5238" opacity=".8"/>
+  <path d="M318 270c-6 60 0 112 22 140" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="12" stroke-linecap="round"/>
+  <path d="M290 330c60 18 160 18 220 0" fill="none" stroke="#d8b97f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M360 170c-16-24 16-34 0-62M410 160c-16-24 16-34 0-62M455 170c-14-22 14-30 0-54" fill="none" stroke="#9aa9bd" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Tabla de madera con limón">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f2e8"/><stop offset="1" stop-color="#e2d4b5"/></linearGradient>
+    <linearGradient id="madera" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98f57"/><stop offset="1" stop-color="#a86f3c"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect y="450" width="800" height="150" fill="#d8c7a3" opacity=".6"/>
+  <path d="M120 200h400c96 0 150 50 150 110s-54 110-150 110H120c-30 0-50-26-50-60v-100c0-34 20-60 50-60z" fill="#14263f" opacity=".16" transform="translate(10 18)"/>
+  <path d="M120 190h400c96 0 150 50 150 110s-54 110-150 110H120c-30 0-50-26-50-60V250c0-34 20-60 50-60z" fill="url(#madera)"/>
+  <ellipse cx="610" cy="300" rx="26" ry="20" fill="#8a5a2f"/>
+  <g fill="none" stroke="#8d5a2b" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"><path d="M110 240c120-14 260 12 380-4"/><path d="M96 296c150 18 300-16 450 2"/><path d="M110 352c130-12 250 14 390 0"/></g>
+  <g transform="translate(300 270)"><circle r="62" fill="#f3d94c"/><circle r="54" fill="#fff3a8"/><g stroke="#f3d94c" stroke-width="4"><path d="M0 0v-54M0 0l47-27M0 0l47 27M0 0v54M0 0l-47 27M0 0l-47-27"/></g><circle r="8" fill="#f3d94c"/></g>
+  <g transform="translate(420 320) rotate(-14)"><ellipse rx="52" ry="40" fill="#e9c71f"/><ellipse rx="44" ry="32" fill="#f7e46d"/></g>
+</svg>
