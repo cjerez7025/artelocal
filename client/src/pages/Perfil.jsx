@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button, Card, Col, Form, Row } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import Avatar from '../components/Avatar';
 import Cargando from '../components/Cargando';
 import ListaPublicaciones from '../components/ListaPublicaciones';
 import { useAuth } from '../hooks/useAuth';
@@ -75,7 +76,7 @@ export default function Perfil() {
       <Card className="perfil-card mb-5">
         <div className="perfil-portada" />
         <div className="d-flex gap-3 align-items-start p-4 pt-0">
-          <div className="avatar avatar-lg" aria-hidden="true">{u.nombre[0]}</div>
+          <Avatar usuario={u} className="avatar-lg" />
           <div className="flex-grow-1">
             {editando ? (
               <EditarDatos datos={u} onGuardar={handleGuardar} onCancelar={() => setEditando(false)} />

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Avatar de Carlos">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f5a8f"/>
+      <stop offset="1" stop-color="#14263f"/>
+    </linearGradient>
+    <linearGradient id="camisa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8b97f"/>
+      <stop offset="1" stop-color="#c9a46a"/>
+    </linearGradient>
+  </defs>
+  <!-- fondo -->
+  <rect width="256" height="256" fill="url(#fondo)"/>
+  <circle cx="200" cy="52" r="34" fill="#ffffff" opacity=".07"/>
+  <circle cx="40" cy="210" r="46" fill="#ffffff" opacity=".05"/>
+  <!-- hombros -->
+  <path d="M28 256c4-52 40-84 100-84s96 32 100 84z" fill="url(#camisa)"/>
+  <path d="M100 176l28 34 28-34c-10-5-18-7-28-7s-18 2-28 7z" fill="#f7f2e8"/>
+  <!-- cuello -->
+  <rect x="112" y="142" width="32" height="36" rx="12" fill="#e3b995"/>
+  <!-- cara -->
+  <ellipse cx="128" cy="108" rx="48" ry="54" fill="#f0c9a6"/>
+  <!-- orejas -->
+  <ellipse cx="79" cy="112" rx="8" ry="12" fill="#e3b995"/>
+  <ellipse cx="177" cy="112" rx="8" ry="12" fill="#e3b995"/>
+  <!-- pelo -->
+  <path d="M78 98c-4-38 20-62 52-62 34 0 54 24 48 62-6-18-18-28-34-32-18 8-42 12-66 32z" fill="#1d2a3d"/>
+  <!-- cejas -->
+  <path d="M100 98q9-6 18-1" fill="none" stroke="#1d2a3d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M138 97q9-5 18 1" fill="none" stroke="#1d2a3d" stroke-width="4" stroke-linecap="round"/>
+  <!-- ojos -->
+  <circle cx="109" cy="113" r="5.5" fill="#1d2a3d"/>
+  <circle cx="147" cy="113" r="5.5" fill="#1d2a3d"/>
+  <circle cx="111" cy="111" r="1.8" fill="#fff"/>
+  <circle cx="149" cy="111" r="1.8" fill="#fff"/>
+  <!-- nariz y sonrisa -->
+  <path d="M128 118v14c0 3-2 4-5 4" fill="none" stroke="#d9a785" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M108 142q20 17 40 0" fill="none" stroke="#a2543f" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

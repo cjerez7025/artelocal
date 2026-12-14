@@ -1,6 +1,7 @@
 import { Button, Container, Nav, Navbar as BsNavbar } from 'react-bootstrap';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import Avatar from './Avatar';
 
 export default function Navbar() {
   const { estaLogueado, usuario, logout } = useAuth();
@@ -28,7 +29,7 @@ export default function Navbar() {
             {estaLogueado ? (
               <>
                 <Nav.Link as={NavLink} to="/perfil" className="d-flex align-items-center gap-2">
-                  <span className="avatar avatar-sm" aria-hidden="true">{usuario.nombre[0]}</span>
+                  <Avatar usuario={usuario} className="avatar-sm" />
                   {usuario.nombre.split(' ')[0]}
                 </Nav.Link>
                 <Button variant="outline-primary" size="sm" onClick={handleSalir}>Salir</Button>
